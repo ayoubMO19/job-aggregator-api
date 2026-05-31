@@ -1,41 +1,54 @@
-import { IsOptional, IsString, IsBoolean, IsInt, Min } from 'class-validator';
+import { IsOptional, IsString, IsBoolean, IsNumber, Min, Max } from 'class-validator';
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Type, Transform } from 'class-transformer';
 
 export class QueryModelsDto {
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'claude' })
   @IsOptional()
   @IsString()
   search?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: 'openai' })
   @IsOptional()
   @IsString()
   provider?: string;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: true })
   @IsOptional()
   @IsBoolean()
-  @Type(() => Boolean)
+  @Transform(({ value }) => value === 'true' || value === true)
   isOpenSource?: boolean;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ example: true })
   @IsOptional()
   @IsBoolean()
-  @Type(() => Boolean)
+  @Transform(({ value }) => value === 'true' || value === true)
   isMultimodal?: boolean;
 
-  @ApiPropertyOptional({ default: 1 })
+  @ApiPropertyOptional({ example: 128000 })
   @IsOptional()
-  @IsInt()
-  @Min(1)
   @Type(() => Number)
+  @IsNumber()
+  minContext?: number;
+
+  @ApiPropertyOptional({ example: 1.00 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  maxPrice?: number;
+
+  @ApiPropertyOptional({ example: 1, default: 1 })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(1)
   page?: number = 1;
 
-  @ApiPropertyOptional({ default: 20 })
+  @ApiPropertyOptional({ example: 20, default: 20 })
   @IsOptional()
-  @IsInt()
-  @Min(1)
   @Type(() => Number)
+  @IsNumber()
+  @Min(1)
+  @Max(100)
   limit?: number = 20;
 }
