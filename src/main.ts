@@ -46,7 +46,7 @@ async function bootstrap() {
   100 requests / 60 seconds per IP
     `)
     .setVersion('1.0.0')
-    .setContact('AI Hub', 'https://github.com/tuuser/ai-hub', 'tu@email.com')
+    .setContact('AI Hub', 'https://github.com/ayoubMO19/ai-hub', 'ayoubmorghiouhda@gmail.com')
     .setLicense('MIT', 'https://opensource.org/licenses/MIT')
     .addServer('http://localhost:3000', 'Development')
     .addServer('https://api.tudominio.com', 'Production')
@@ -59,13 +59,6 @@ async function bootstrap() {
       },
       'JWT',
     )
-    .addTag('health', 'API status and health checks')
-    .addTag('auth', 'Authentication and authorization')
-    .addTag('models', 'AI model data and search')
-    .addTag('rankings', 'Dynamic model rankings')
-    .addTag('providers', 'AI providers information')
-    .addTag('watchlist', 'User saved models')
-    .addTag('sync', 'Data synchronization status')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
