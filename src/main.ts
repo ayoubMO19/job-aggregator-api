@@ -48,8 +48,8 @@ async function bootstrap() {
     .setVersion('1.0.0')
     .setContact('AI Hub', 'https://github.com/ayoubMO19/ai-hub', 'ayoubmorghiouhda@gmail.com')
     .setLicense('MIT', 'https://opensource.org/licenses/MIT')
-    .addServer('http://localhost:3000', 'Development')
     .addServer('https://aihub.ayoubmorghi.com', 'Production')
+    .addServer('http://localhost:3000', 'Development')
     .addBearerAuth(
       {
         type: 'http',
