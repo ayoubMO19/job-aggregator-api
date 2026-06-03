@@ -49,7 +49,7 @@ async function bootstrap() {
     .setContact('AI Hub', 'https://github.com/ayoubMO19/ai-hub', 'ayoubmorghiouhda@gmail.com')
     .setLicense('MIT', 'https://opensource.org/licenses/MIT')
     .addServer('http://localhost:3000', 'Development')
-    .addServer('https://api.tudominio.com', 'Production')
+    .addServer('https://aihub.ayoubmorghi.com', 'Production')
     .addBearerAuth(
       {
         type: 'http',
